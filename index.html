@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Netzwerkstatus Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #f4f4f9;
+        }
+        h2 {
+            color: #333;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px 0;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .online { color: green; }
+        .offline { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Netzwerkstatus Demo</h2>
+    <input type="text" id="ip" placeholder="IP eingeben">
+    <button onclick="checkStatus()">Prüfen</button>
+    <p id="result"></p>
+
+    <script>
+        function checkStatus() {
+            const ip = document.getElementById("ip").value;
+            if(ip) {
+                // Simulierter Ping
+                const isOnline = Math.random() > 0.5;
+                const status = isOnline ? "Online" : "Offline";
+                document.getElementById("result").innerText = `${ip} ist ${status}`;
+                document.getElementById("result").className = isOnline ? "online" : "offline";
+            } else {
+                alert("Bitte IP eingeben");
+            }
+        }
+    </script>
+</body>
+</html>
